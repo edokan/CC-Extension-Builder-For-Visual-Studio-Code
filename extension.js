@@ -22,7 +22,7 @@ function activate(context) {
         var cmd = "";
         if (isWin) {
             console.log('Enabling Debug Mode on Windows')
-            cmd = spawn.spawn('cmd.exe', path.join(__dirname, sdkFolderName, "setdebugmode.bat"));
+            cmd = spawn.spawn('cmd.exe', path.join(__dirname, sdkFolderName, "setdebugmode.bat"), { shell: true });
         } else {
             console.log('Enabling Debug Mode on Mac')
             cmd = spawn.execFile(path.join(__dirname, sdkFolderName, "setdebugmode.sh"));
@@ -48,7 +48,7 @@ function activate(context) {
         var cmd = "";
         if (isWin) {
             console.log('Disabling Debug Mode on Windows')
-            cmd = spawn.spawn('cmd.exe', path.join(__dirname, sdkFolderName, "disabledebugmode.bat"));
+            cmd = spawn.spawn('cmd.exe', path.join(__dirname, sdkFolderName, "disabledebugmode.bat"), { shell: true });
         } else {
             console.log('Disabling Debug Mode on Mac')
             cmd = spawn.execFile(path.join(__dirname, sdkFolderName, "disabledebugmode.sh"));
@@ -121,7 +121,7 @@ function activate(context) {
                 }).then(function (choice) {
                     if (isWin) {
                         console.log('Creating a new CC Extension at ' + userdir + '/AppData/Roaming/Adobe/CEP/extensions/' + extId)
-                        cmd = spawn.execFile(path.join(__dirname, sdkFolderName, "createext.bat"), [choice.label, extId]);
+                        cmd = spawn.execFile(path.join(__dirname, sdkFolderName, "createext.bat"), [choice.label, extId], { shell: true });
                     } else {
                         console.log('Creating a new CC Extension at' + userdir + '/Library/Application\ Support/Adobe/CEP/extensions/' + extId)
                         cmd = spawn.execFile(path.join(__dirname, sdkFolderName, "createext.sh"), [choice.label, extId]);
